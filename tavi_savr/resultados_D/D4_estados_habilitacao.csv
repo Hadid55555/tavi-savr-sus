@@ -1,4 +1,4 @@
-uf,TAVI_SUS_residentes_2025,hospitais_habilitados_portaria,habilitados_que_operaram_2024_25,grupo
+uf,TAVI_SUS_residentes_2025,hospitais_habilitados,habilitados_com_TAVI_2024_25,grupo
 AC,1,0,0,"com TAVI, sem habilitado"
 AL,0,0,0,"sem TAVI, sem habilitado"
 AM,0,1,0,"sem TAVI, com habilitado"
@@ -21,8 +21,8 @@ RJ,75,2,2,"com TAVI, com habilitado"
 RN,1,0,0,"com TAVI, sem habilitado"
 RO,0,0,0,"sem TAVI, sem habilitado"
 RR,0,0,0,"sem TAVI, sem habilitado"
-RS,61,0,0,"com TAVI, sem habilitado"
+RS,61,1,1,"com TAVI, com habilitado"
 SC,73,2,2,"com TAVI, com habilitado"
 SE,20,1,1,"com TAVI, com habilitado"
-SP,292,3,3,"com TAVI, com habilitado"
+SP,292,4,4,"com TAVI, com habilitado"
 TO,0,1,0,"sem TAVI, com habilitado"

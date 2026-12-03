@@ -8,6 +8,7 @@ D3  taxas padronizadas 2025 (≥60) e razão planos/SUS com IC 95% (Fay–Feuer;
 D4  estados sem TAVI SUS em 2025 × hospitais habilitados pela Portaria GM/MS 3.414/2024.
 Fonte única: resultados_nacional/nacional_ano_faixa.csv (contagens e denominadores), R5, taxas por UF.
 Saída: tavi_savr/resultados_D/."""
+import glob
 import os
 
 import numpy as np
@@ -23,7 +24,15 @@ n = pd.read_csv("tavi_savr/resultados_nacional/nacional_ano_faixa.csv")
 cols = ["TAVI_SUS", "TAVI_ANS", "SAVRaort_SUS", "SAVRaort_ANS_cid", "SAVRaort_ANS_imput", "pop"]
 g = n.groupby("ano")[cols].sum()
 g70 = n[n.faixa.isin(["70-79", "80+"])].groupby("ano")[cols].sum()
+# TAVI de planos: todos os eventos (inclui faixa etária ignorada/incorreta), para contagens e proporções
+ti = pd.concat([pd.read_csv(f, dtype=str, keep_default_na=False, usecols=["ID_EVENTO_ATENCAO_SAUDE", "cods_tuss", "ANO_MES_EVENTO"])
+                for f in sorted(glob.glob("saida_tavi/tiss/parciais/*.csv*")) if os.path.getsize(f) > 0]).drop_duplicates("ID_EVENTO_ATENCAO_SAUDE")
+ti = ti[ti.cods_tuss.str.contains("30912296")]
+tavi_ans_tot = ti.ANO_MES_EVENTO.str[:4].astype(int).value_counts().reindex(g.index, fill_value=0)
+g["TAVI_ANS"] = tavi_ans_tot
 d1 = pd.DataFrame(index=g.index)
+d1["TAVI_SUS"] = g.TAVI_SUS
+d1["TAVI_planos"] = g.TAVI_ANS
 d1["TAVI"] = g.TAVI_SUS + g.TAVI_ANS
 d1["SAVR_central"] = g.SAVRaort_SUS + g.SAVRaort_ANS_imput
 d1["SAVR_inferior"] = g.SAVRaort_SUS + g.SAVRaort_ANS_cid
@@ -90,17 +99,23 @@ d3.loc[d3.medida.str.startswith("Razão"), ["valor", "ic_inf", "ic_sup"]] = \
     d3.loc[d3.medida.str.startswith("Razão"), ["valor", "ic_inf", "ic_sup"]].astype(float)
 d3.to_csv(f"{S}/D3_taxas_padronizadas_2025_nacional.csv", index=False)
 
-# ---------- D4 ----------
-r5 = pd.read_csv("tavi_savr/resultados_v2/R5_implantacao_habilitados.csv", dtype=str)
+# ---------- D4: habilitação pelo CNES (Portarias GM/MS 3.414/2024 e 5.345/2024), situação em 2025 ----------
+cn = pd.read_csv("tavi_savr/resultados_carga_capacidade/CNES_hospitais_0815.csv", dtype=str)
+hs = pd.read_csv("tavi_savr/resultados_geografia/hospitais_sus_tavi_savr.csv", dtype={"CNES": str})
+hs["CNES"] = hs.CNES.str.zfill(7)
+cn = cn.merge(hs[["CNES", "TAVI_2024_2025"]], on="CNES", how="left").fillna({"TAVI_2024_2025": 0})
 uf = pd.read_csv("tavi_savr/resultados_geografia/taxas_uf_residencia_2025_padronizadas.csv").set_index("uf")
-hab = r5.groupby("uf").size()
-oper = r5.assign(t=pd.to_numeric(r5.tavi_2024_2025)).groupby("uf").t.apply(lambda x: (x > 0).sum())
-d4 = pd.DataFrame({"TAVI_SUS_residentes_2025": uf.TAVI_SUS_n, "hospitais_habilitados_portaria": hab, "habilitados_que_operaram_2024_25": oper}).fillna(0).astype(int)
-d4["grupo"] = np.select([d4.TAVI_SUS_residentes_2025.eq(0) & d4.hospitais_habilitados_portaria.eq(0),
-                         d4.TAVI_SUS_residentes_2025.eq(0), d4.hospitais_habilitados_portaria.eq(0)],
+hab = cn.groupby("uf").size()
+oper = cn.groupby("uf").TAVI_2024_2025.apply(lambda x: int((x > 0).sum()))
+d4 = pd.DataFrame({"TAVI_SUS_residentes_2025": uf.TAVI_SUS_n, "hospitais_habilitados": hab, "habilitados_com_TAVI_2024_25": oper}).fillna(0).astype(int)
+d4["grupo"] = np.select([d4.TAVI_SUS_residentes_2025.eq(0) & d4.hospitais_habilitados.eq(0),
+                         d4.TAVI_SUS_residentes_2025.eq(0), d4.hospitais_habilitados.eq(0)],
                         ["sem TAVI, sem habilitado", "sem TAVI, com habilitado", "com TAVI, sem habilitado"], "com TAVI, com habilitado")
+d4.index.name = "uf"
 d4.to_csv(f"{S}/D4_estados_habilitacao.csv")
+nao_hab = hs[(hs.TAVI_2024_2025 > 0) & ~hs.CNES.isin(cn.CNES)]
+print("habilitados:", len(cn), "| com TAVI 2024-25:", int((cn.TAVI_2024_2025 > 0).sum()), "| não habilitados com TAVI:", len(nao_hab), int(nao_hab.TAVI_2024_2025.sum()))
 print(d1.loc[[2015, 2019, 2021, 2023, 2025]].T.to_string())
 print(d2.round(1).to_string())
 print(d3.to_string())
-print(d4.grupo.value_counts().to_string(), "\nhabilitados que operaram:", int(oper.sum()), "de", len(r5))
+print(d4.groupby("grupo").apply(lambda x: ", ".join(x.index)).to_string())

@@ -1,0 +1,17 @@
+procedimento,pagador,faixa,n,obitos,pct
+Aortic SAVR,Plans,<60,776,15,1.9
+Aortic SAVR,Plans,60–69,559,18,3.2
+Aortic SAVR,Plans,70–79,432,17,3.9
+Aortic SAVR,Plans,≥80,69,2,2.9
+Aortic SAVR,SUS,<60,3329,144,4.3
+Aortic SAVR,SUS,60–69,3168,211,6.7
+Aortic SAVR,SUS,70–79,2342,221,9.4
+Aortic SAVR,SUS,≥80,221,25,11.3
+TAVI,Plans,<60,43,1,2.3
+TAVI,Plans,60–69,190,5,2.6
+TAVI,Plans,70–79,1169,25,2.1
+TAVI,Plans,≥80,2036,80,3.9
+TAVI,SUS,<60,17,0,0.0
+TAVI,SUS,60–69,70,1,1.4
+TAVI,SUS,70–79,458,15,3.3
+TAVI,SUS,≥80,577,29,5.0
