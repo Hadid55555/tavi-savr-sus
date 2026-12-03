@@ -1,0 +1,12 @@
+medida,valor,ic_inf,ic_sup
+"SUS, por milhão sem plano (≥60, padronizada)",29.6,27.6,31.7
+"Planos, por milhão de beneficiários (≥60, padronizada)",201.3,192.2,210.8
+Razão planos/SUS (padronizada),6.8,6.3,7.4
+"Razão planos/SUS (bruta, ≥60)",7.8,,
+% da diferença absoluta bruta removida pela padronização,13.6,,
+"SUS 60-69, por milhão sem plano",3.6,,
+"SUS 70-79, por milhão sem plano",38.5,,
+"SUS 80+, por milhão sem plano",108.1,,
+"Planos 60-69, por milhão de beneficiários",26.2,,
+"Planos 70-79, por milhão de beneficiários",241.7,,
+"Planos 80+, por milhão de beneficiários",770.5,,
