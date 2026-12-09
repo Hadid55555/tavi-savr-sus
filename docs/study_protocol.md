@@ -2,7 +2,7 @@
 title: "Study protocol and statistical analysis plan — Transcatheter aortic valve implantation in Brazil's public and private health sectors, 2015–2025"
 ---
 
-*English translation of the analysis plan frozen on 31 October 2026 (original in Portuguese: `tavi_savr/PLANO_ANALISE_v1.md`), with dated amendments. Prepared 16 November 2026; updated 3 December 2026.*
+*English translation of the analysis plan frozen on 31 October 2026 (original in Portuguese: `tavi_savr/PLANO_ANALISE_v1.md`), with dated amendments. Prepared 16 November 2026; updated 9 December 2026.*
 
 # 1. Objectives
 
@@ -60,6 +60,8 @@ Continuously reporting plans (2021–2025); June vs December beneficiaries; valv
 - **20 Nov 2026** (after fourth external review), planned analyses not executed or modified: (i) CIHA (self-pay) analyses were not executed; (ii) SAVR including I71 is reported only as counts of multiple-surgery hospitalizations (audit A1), not as rates; (iii) exclusion of TAVI <75 years was feasible only for the SUS, because TISS reports age in 10-year bands (70–79); (iv) Poisson with robust errors was fitted for the state model (later removed; see 3 Dec 2026). Added: leave-one-state-out estimates for the negative binomial model; audit of the SIGTAP TAVI code transition (04.06.01.152-4 to 04.06.03.016-2; month of switch and hospitalizations with both codes; Supplementary Table S2 in version 1.16); SUS TAVI below 75 years split into <70 and 70–74 years.
 
 - **3 Dec 2026** (after co-author review; central message revised): the main question became the transition from SAVR to TAVI and whether surgical volume compensated, using rates per million inhabitants and the TAVI share of aortic valve replacement, compared with published national data (post hoc). The state-level negative binomial model was removed from the manuscript because its exposure (an active SUS centre) was derived from the outcome; federative units are described by the presence of an accredited hospital (CNES; Ordinances GM/MS 3.414/2024 and 5.345/2024). National age-standardized rates use national denominators; state analyses use state denominators. Age distribution, aortic stenosis mortality and judicial requests are reported as secondary descriptive analyses in the appendix.
+
+- **9 Dec 2026:** title changed to "Transition from surgical to transcatheter aortic valve replacement in Brazil, 2015–2025". Post hoc sensitivity analysis of extended aortic valve replacement: SAVR combined with coronary bypass or other valve surgery and SAVR with aortic root or ascending aorta replacement added to the base case of isolated SAVR, because international comparators differ in SAVR definition (Supplementary Table S3C).
 
 # 7. Ethics and data
 
