@@ -44,7 +44,7 @@ def limpa(ax):
 
 
 # ---------- A: delayed transition ----------
-cab(0.04, "A", "Delayed transition", "29%", "#222222", "of aortic valve replacement was TAVI in 2025")
+cab(0.04, "A", "Early transition", "29%", "#222222", "of aortic valve replacement was TAVI in 2025")
 ax = fig.add_axes([0.075, 0.335, 0.19, 0.22])
 ax.axhspan(51, 69, color=GR, alpha=0.45, lw=0)
 ax.text(2015.3, 60, "High-income countries", fontsize=10, color=MUT, va="center")
@@ -55,7 +55,7 @@ limpa(ax)
 fig.text(0.04, 0.215, "TAVI share of aortic valve replacement, %;\nhigh-income countries 51–69%", fontsize=10.5, color=MUT, style="italic")
 
 # ---------- B: no surgical compensation ----------
-cab(0.36, "B", "No surgical compensation", "43 / million", "#222222", "aortic valve replacements in Brazil, 2025")
+cab(0.36, "B", "Surgery did not fill the gap", "43 / million", "#222222", "aortic valve replacements in Brazil, 2025")
 ax = fig.add_axes([0.45, 0.335, 0.17, 0.22])
 dd = d2.sort_values("AVR_pm")
 y = list(range(len(dd)))

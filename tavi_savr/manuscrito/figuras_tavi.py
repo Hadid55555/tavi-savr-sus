@@ -135,7 +135,6 @@ fig.savefig(f"{O}/FigureS1.png", dpi=300)
 
 # ---------- Figure 4: maps ----------
 uf = pd.read_csv(f"{R}/resultados_geografia/taxas_uf_residencia_2025_padronizadas.csv").set_index("uf")
-hosp = pd.read_csv(f"{R}/resultados_geografia/hospitais_sus_tavi_savr.csv")
 gj = json.load(open(f"{R}/dados_ref/br_states.geojson"))
 
 
@@ -171,15 +170,23 @@ def mapa(ax, valores, titulo):
 fig, ax = plt.subplots(1, 2, figsize=(10, 5.3))
 mapa(ax[0], uf.TAVI_SUS_pm_padr.to_dict(), "A  SUS (per million without plan coverage)")
 pc = mapa(ax[1], uf.TAVI_Planos_pm_padr.to_dict(), "B  Private plans (per million beneficiaries)")
-h = hosp[hosp.TAVI_2024_2025 > 0]
-ax[0].scatter(h.longitude_estabelecimento_decimo_grau, h.latitude_estabelecimento_decimo_grau, s=6 + h.TAVI_2024_2025 / 3,
-              facecolors="none", edgecolors=SUS, linewidths=1.3, label="SUS TAVI centres (size = volume 2024–25)")
+ncent = pd.read_csv(f"{R}/resultados_geografia/hospitais_por_uf.csv").set_index("uf").hosp_TAVI
+ncent = ncent[ncent > 0]
+for ft in gj["features"]:
+    uf_ = ft["properties"]["sigla"]
+    if uf_ not in ncent:
+        continue
+    g_ = ft["geometry"]
+    polys = g_["coordinates"] if g_["type"] == "MultiPolygon" else [g_["coordinates"]]
+    pts = max((np.array(p_[0]) for p_ in polys), key=len)
+    cx, cy = pts[:, 0].mean(), pts[:, 1].mean()
+    ax[0].text(cx, cy, str(ncent[uf_]), ha="center", va="center", fontsize=7.5, fontweight="bold", color="white",
+               bbox=dict(boxstyle="circle,pad=0.18", fc=SUS, ec="white", lw=0.6))
 from matplotlib.patches import Patch
 from matplotlib.lines import Line2D
-chave = [Line2D([], [], ls="", marker="o", mfc="none", mec=SUS, mew=1.3, ms=np.sqrt(6 + v / 3), label=f"{v} SUS TAVI") for v in (10, 50, 200)]
+chave = [Line2D([], [], ls="", marker="o", mfc=SUS, mec=SUS, ms=10, label="Number of hospitals with SUS TAVI, 2024–2025")]
 ax[0].legend(handles=chave + [Patch(facecolor="#EEF0F1", hatch="////", edgecolor="#8A949A", label="No TAVI in residents")],
-             loc="upper left", bbox_to_anchor=(0.0, 0.02), fontsize=10, frameon=False, ncol=2,
-             title="Circles: SUS TAVI centres, 2024–2025 (shading: residents, 2025)", title_fontsize=10)
+             loc="upper left", bbox_to_anchor=(0.0, 0.02), fontsize=10, frameon=False, ncol=1)
 cb = fig.colorbar(pc, ax=ax, shrink=0.6, spacing="uniform")
 cb.set_ticks([(a_ + b_) / 2 for a_, b_ in zip(BOUNDS[:-1], BOUNDS[1:])])
 cb.ax.set_yticklabels(["<5", "5–24", "25–99", "100–199", "200–399", "≥400"])

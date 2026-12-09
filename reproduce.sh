@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 for s in contagens_fase1 taxas_75mais nacional_sus_ans auditorias tiss_completude_analise geografia analises_v2 \
-         sensibilidade_razao carga_capacidade numeros_mensagem_D mortalidade_aortica_idade sim_mortalidade_padronizada modelo_uf natjus_analise; do
+         sensibilidade_razao carga_capacidade numeros_mensagem_D mortalidade_aortica_idade avr_estendida sim_mortalidade_padronizada modelo_uf natjus_analise; do
   echo "== tavi_savr/$s.py"
   python3 "tavi_savr/$s.py" > /dev/null
 done
