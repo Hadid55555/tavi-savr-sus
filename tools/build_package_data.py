@@ -12,8 +12,9 @@ What it does
   written only to the optional second argument, outside the package, for the reproducibility check, and then deleted.
 - SIH/SUS SP: keeps only the rows of multiple-surgery hospitalizations (procedure 04.15.01.001-2 / 04.15.02.003-4), which
   are the only SP rows the analyses use, and only 6 columns (no professional identifiers: CNS, CPF/CNPJ, CBO removed).
-- Hospital reference table: CNES-API fields reduced to municipality, state and administrative sphere; the establishment
-  name is replaced by the pseudonymous code and coordinates are not kept (analyses use the municipality centroid).
+- Hospital reference table: CNES-API fields reduced to state and administrative sphere; the establishment name is
+  replaced by the pseudonymous code, and municipality and coordinates are not kept (the analyses take the hospital
+  municipality from the hospitalization records and use its centroid).
 - CNES accreditation file: only the cardiovascular accreditation groups 08.01, 08.02, 08.03, 08.15, and only the columns
   used (no CNPJ, postal code or other establishment identifiers).
 """
@@ -101,8 +102,7 @@ pd.read_csv("saida_tavi/sim_valva_aortica_obitos.csv", dtype=str, keep_default_n
 hab["CNES"] = pc(hab.CNES)
 os.makedirs(os.path.dirname(out("saida_tavi/kaggle_raw/x")), exist_ok=True)
 hab.to_parquet(out("saida_tavi/kaggle_raw/cnes_habilitacoes.parquet"), index=False)
-c2 = {mcnes[k]: {"nome_fantasia": mcnes[k], "codigo_municipio": v.get("codigo_municipio"), "codigo_uf": v.get("codigo_uf"),
-                 "latitude_estabelecimento_decimo_grau": None, "longitude_estabelecimento_decimo_grau": None,
+c2 = {mcnes[k]: {"nome_fantasia": mcnes[k], "codigo_uf": v.get("codigo_uf"),
                  "descricao_esfera_administrativa": v.get("descricao_esfera_administrativa")} for k, v in cache.items()}
 json.dump(c2, open(out("tavi_savr/dados_ref/cnes_hospitais.json"), "w"), ensure_ascii=False, indent=0)
 

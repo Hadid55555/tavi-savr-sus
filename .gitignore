@@ -1,3 +1,10 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# hospital-level outputs: produced locally by reproduce.sh, not published (hospital anonymity)
+tavi_savr/resultados_geografia/hospitais_sus_tavi_savr.csv
+tavi_savr/resultados_auditoria/A4_tavi_lt75_hospital.csv
+tavi_savr/resultados_v2/R5_implantacao_habilitados.csv
+tavi_savr/resultados_fase1/tavi_cnes_ano.csv
+tavi_savr/resultados_carga_capacidade/CNES_hospitais_0815.csv

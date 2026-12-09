@@ -197,6 +197,8 @@ saida["R4"] = {
 
 # ---------- R5 ----------
 cache = json.load(open("tavi_savr/dados_ref/cnes_hospitais.json"))
+# município do hospital = MUNIC_MOV da internação mais recente (o pacote público não guarda município por hospital)
+MUN_HOSP = rd.sort_values("DT_INTER").groupby("CNES").MUNIC_MOV.last()
 prim = tavi.groupby("CNES").mes.min()
 vol = tavi[tavi.ano.isin([2024, 2025])].groupby("CNES").size()
 r5 = pd.DataFrame({"CNES": HABILITADOS})
@@ -217,8 +219,8 @@ mun["cod6"] = mun.codigo_ibge.str[:6]
 coord = mun.set_index("cod6")[["latitude", "longitude"]]
 ativos = vol[vol >= 10].index
 # localização do hospital aproximada pelo centróide do seu município (como a residência), sem coordenada do estabelecimento
-cent = pd.DataFrame({c: coord.loc[str(cache[c]["codigo_municipio"])[:6], ["latitude", "longitude"]].values
-                     for c in ativos if c in cache}, index=["lat", "lon"]).T.astype(float)
+cent = pd.DataFrame({c: coord.loc[str(MUN_HOSP[c])[:6], ["latitude", "longitude"]].values
+                     for c in ativos if c in MUN_HOSP.index}, index=["lat", "lon"]).T.astype(float)
 
 
 def dist_min(cods):

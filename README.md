@@ -47,6 +47,14 @@ tavi_savr/                         analysis and extraction scripts
   manuscrito/                      Table 1, international table (Table 2) and figure scripts; figuras/ = Figures 1–4
 ```
 
+## Hospital anonymity
+
+Hospitals are not identified. Hospital codes (CNES) are replaced by random codes, and the package publishes no
+hospital-level table: the files with one row per hospital (volumes, municipality, state, accreditation dates) are
+produced locally by `reproduce.sh` and are not part of the repository. The hospital reference table keeps only the state
+and administrative sphere. The record-level SIH/SUS files keep the fields of the public DATASUS microdata that the
+analyses need.
+
 ## Study protocol
 
 The study protocol and statistical analysis plan (frozen 31 October 2026, with dated amendments) is in

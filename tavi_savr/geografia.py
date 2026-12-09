@@ -39,6 +39,8 @@ rd = pd.concat([pd.read_csv(f, dtype=str, keep_default_na=False,
                             usecols=["N_AIH", "IDENT", "PROC_REA", "DIAG_PRINC", "IDADE", "COD_IDADE", "DT_INTER",
                                      "CNES", "MUNIC_RES", "MUNIC_MOV", "MORTE"])
                 for f in glob.glob("saida_tavi/parciais/RD*.csv*") if os.path.getsize(f) > 0]).apply(lambda s: s.str.strip())
+# município do hospital = MUNIC_MOV da internação mais recente (o pacote público não guarda município por hospital)
+MUN_HOSP = rd.sort_values("DT_INTER").groupby("CNES").MUNIC_MOV.last()
 rd = rd[rd.IDENT.eq("1")]
 sp = pd.concat([pd.read_csv(f, dtype=str, keep_default_na=False, usecols=["SP_NAIH", "SP_PROCREA", "SP_ATOPROF"])
                 for f in glob.glob("saida_tavi/sp/parciais/SP*.csv*") if os.path.getsize(f) > 0]).apply(lambda s: s.str.strip())
@@ -159,7 +161,7 @@ for cnes in hosp.index:
 json.dump(cache, open(cache_p, "w"), ensure_ascii=False, indent=0)
 info = pd.DataFrame.from_dict(cache, orient="index")
 # localização do hospital aproximada pelo centróide do seu município (sem coordenada do estabelecimento)
-_m = coord.reindex(info.codigo_municipio.astype("Int64").astype(str).str[:6])
+_m = coord.reindex(info.index.map(MUN_HOSP).astype(str).str[:6])
 info["latitude_estabelecimento_decimo_grau"] = _m.latitude.values
 info["longitude_estabelecimento_decimo_grau"] = _m.longitude.values
 hosp = hosp.join(info, how="left")
